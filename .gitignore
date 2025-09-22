@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+
+# Virtual environment
+.env
+.venv/
+env/
+venv/
+
+# Environment files
+*.env
+
+# Django static & media
+/staticfiles/
+/media/
+
+# IDE & Editor junk
+.idea/
+.vscode/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.ipynb_checkpoints/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

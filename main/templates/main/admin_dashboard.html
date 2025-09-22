@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Cure Clinic Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: '#0ea5e9', accent: '#10b981', dark: '#0b1220', logout: '#ef4444' },
+          fontFamily: { sans: ['Manrope', 'sans-serif'] },
+          boxShadow: { glow: '0 10px 35px -5px rgba(14,165,233,0.45)', glass: '0 10px 30px -12px rgba(2,6,23,0.25)' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full font-sans text-gray-900 flex flex-col min-h-screen">
+
+<!-- Navbar -->
+<nav class="bg-white/80 backdrop-blur-md shadow-md rounded-b-xl sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-6 py-3">
+    <div class="flex items-center gap-3">
+      <a href="{% url 'main:home' %}">
+        <img src="{% static 'images/logo.jpg' %}" alt="Clinic Logo" class="h-12 w-12 rounded-xl border border-brand/40 shadow-glow" />
+      </a>
+      <a href="{% url 'main:home' %}" class="font-extrabold text-xl md:text-2xl tracking-tight text-brand drop-shadow-md">CURE CLINIC CENTRE (Admin)</a>
+    </div>
+    <div class="flex items-center gap-4 md:gap-6 text-sm font-medium">
+      <a href="{% url 'main:home' %}" class="hover:text-brand transition">🏠 Home</a>
+      <span>Hello, {{ user.username }}</span>
+      <form method="POST" action="{% url 'logs:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="bg-logout text-white px-5 py-3 rounded-full shadow-glow hover:scale-105 transition">Logout</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="flex-grow py-12 px-4 md:px-6 max-w-7xl mx-auto">
+  <h1 class="text-4xl md:text-5xl font-extrabold text-brand mb-10">All Appointments</h1>
+
+  {% if all_appointments %}
+    <div class="grid gap-6">
+      {% for appointment in all_appointments %}
+        <div class="bg-white rounded-3xl shadow-glass p-6 md:p-8 hover:shadow-xl transition">
+          <div class="flex flex-col md:flex-row justify-between gap-4 md:gap-8 items-start md:items-center">
+            <div class="flex flex-col gap-1">
+              <p class="text-lg md:text-xl font-bold text-brand">
+                {% if appointment.patient %}
+                  {{ appointment.patient.get_full_name }}
+                {% else %}
+                  {{ appointment.first_name }} {{ appointment.last_name }}
+                {% endif %}
+              </p>
+              <p class="text-gray-700 text-md md:text-lg">📞 {{ appointment.number1 }}</p>
+              <p class="text-gray-700 text-md md:text-lg">📅 {{ appointment.date|date:"D, M d Y" }}</p>
+            </div>
+
+            <div class="flex flex-col gap-1 text-right">
+              <p class="text-md md:text-lg font-semibold text-accent">
+                {% if appointment.doctor %}
+                  Dr. {{ appointment.doctor.name }}
+                {% else %}
+                  Unassigned
+                {% endif %}
+              </p>
+              {% if appointment.time %}
+                <p class="text-gray-600 text-md md:text-lg">⏰ {{ appointment.time }}</p>
+              {% endif %}
+            </div>
+
+            <form method="POST" action="{% url 'appointment:cancel_appointment' appointment.id %}">
+              {% csrf_token %}
+              <button type="submit" class="text-red-500 font-semibold text-lg hover:underline mt-2 md:mt-0">Cancel</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500 text-lg mt-4">No appointments found.</p>
+  {% endif %}
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white mt-auto">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <img src="{% static 'images/logo.jpg' %}" alt="Clinic Logo" class="h-10 w-10 rounded-lg border border-white/20" />
+      <span class="font-bold text-lg">Cure Clinic Centre</span>
+    </div>
+    <p class="text-xs text-gray-400">&copy; 2025 Cure Clinic Centre. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

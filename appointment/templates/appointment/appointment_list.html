@@ -1,0 +1,21 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<h2>Your Appointments</h2>
+<a href="{% url 'main:dashboard' %}" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+{% if appointments %}
+  <ul class="appointment-list">
+    {% for appt in appointments %}
+      <li class="appointment-card">
+        <strong>Doctor:</strong> {{ appt.doctor.name }}<br>
+        <strong>Date:</strong> {{ appt.date }}<br>
+        <strong>Time:</strong> {{ appt.time }}<br>
+        <strong>Status:</strong> {{ appt.status }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No appointments found.</p>
+{% endif %}
+{% endblock %}
