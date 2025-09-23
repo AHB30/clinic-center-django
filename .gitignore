@@ -12,9 +12,6 @@ db.sqlite3
 env/
 venv/
 
-# Environment files
-*.env
-
 # Django static & media
 /staticfiles/
 /media/
@@ -33,3 +30,18 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Other Python-related ignores
+*.so
+build/
+dist/
+*.egg-info/
+htmlcov/
+.tox/
+.coverage
+.pytest_cache/
+.envrc
+.pdm-python
+.ruff_cache/
+.pypirc
+.cursor
